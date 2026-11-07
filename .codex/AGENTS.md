@@ -51,10 +51,10 @@ Finish each worktree task with a cleanup pass. Do not wait for Matt to ask.
 
 - A worktree is finished only after its work is merged or explicitly abandoned. Keep it while a PR, review, QA run, worker lease or follow-up still needs it.
 - Before cleanup, check the owning app or factory, running processes and open files. Protect live ActionWorker, Framewright, Arnold and Desk services, their current worktrees, data, browser profiles and shared dependencies. Never stop a live service to reclaim space.
-- Check tracked changes, untracked files, ignored files and commits that are not safely preserved elsewhere. Save useful deliverables outside the worktree. Preserve unique work and required evidence in a verified archive before removing local copies. Never treat a folder named `tmp` or a clean Git status as proof that everything is disposable.
+- Keep only real work: final deliverables (shipped code, rendered videos, performance data), commits that sit on no branch, and uncommitted source edits for work that is not merged. Everything else is disposable: build output, renders, stems, judge attempts, logs, caches, and copies of anything already in git, the gallery or the ledger. Never archive, bundle or zip a worktree "to be safe".
 - Remove rebuildable dependencies, build output and temporary files belonging only to the finished task. Do not follow symlinks into shared folders or clear global caches used by running jobs.
-- Use the owner to remove managed worktrees: Codex's archive tool for Codex-managed worktrees, and the factory's cleanup workflow for factory-managed worktrees. For ordinary Git worktrees, leave the directory and use `git worktree remove <exact-path>`. Do not force-remove a worktree or delete branches with unpreserved commits.
-- Verify that the worktree is gone and the live services still work. Report space reclaimed, archive locations and anything retained with its reason. If ownership or activity cannot be established, keep that worktree and clean the independently safe items.
+- Use the owner to remove managed worktrees: Codex's archive tool for Codex-managed worktrees, and the factory's cleanup workflow for factory-managed worktrees. For ordinary Git worktrees, use `git worktree remove --force <exact-path>` once the check above passes; its branch stays. Do not delete a branch whose commits exist nowhere else.
+- Verify that the worktree is gone and the live services still work. Report space reclaimed and anything retained with its reason. If ownership or activity cannot be established, keep that worktree and clean the independently safe items.
 
 ### Getting a PR to green
 
