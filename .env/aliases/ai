@@ -1,0 +1,5 @@
+# usage-island: open whichever AI account is best to use now
+alias ai='usage-island next'
+alias ai-claude='usage-island next --engine claude'
+alias ai-codex='usage-island next --engine codex'
+alias ai-which='usage-island next --print'
