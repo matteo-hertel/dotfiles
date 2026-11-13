@@ -37,6 +37,15 @@ Three hard limits on the ones that do qualify:
 
 Deleting noise you find in a file you're already touching is always welcome.
 
+## New Statsig Gates And Configs Exist Before The PR
+
+If a change reads a Statsig gate or dynamic config that doesn't exist yet, create
+it in Statsig before the PR goes up. Use `agent-statsig` and copy the shape of a
+similar config. Allow organiser 154726 (the QA organiser) so QA can see it. Say in
+the PR that it exists and who it's on for.
+
+Two features shipped reading configs that didn't exist, so nobody could see them.
+
 ## Pull Request Requirements
 
 Every PR must include the following in its description:
