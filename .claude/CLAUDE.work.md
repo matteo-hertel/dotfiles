@@ -41,10 +41,17 @@ Deleting noise you find in a file you're already touching is always welcome.
 
 If a change reads a Statsig gate or dynamic config that doesn't exist yet, create
 it in Statsig before the PR goes up. Use `agent-statsig` and copy the shape of a
-similar config. Allow organiser 154726 (the QA organiser) so QA can see it. Say in
-the PR that it exists and who it's on for.
+similar config. Say in the PR that it exists and who it's on for.
+
+Organiser 154726 is the QA organiser on staging only. In production that id is a
+real organiser. Turn a config on for QA with a rule scoped to staging
+(`config rule add ... --env staging`). Never put 154726 in the default value or in
+a rule with no environment, because both apply in production. Read the config back
+and check that production gets the default, which is off.
 
 Two features shipped reading configs that didn't exist, so nobody could see them.
+Then two configs went live in production for 154726, because the QA organiser sat
+in the default value.
 
 ## Pull Request Requirements
 
