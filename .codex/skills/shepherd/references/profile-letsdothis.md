@@ -30,9 +30,10 @@ it now through the Glade MCP's `operate` tool:
 
 - `action`: `execute`, `command`: `request-review`
 - `options`: `{ "url": "$PR_URL", "expectedHead": "<full head SHA>" }`
-- `reason`: `Shepherd raised this PR`; `requestId`: `<repo>-<PR number>-<short SHA>`
+- `reason`: `Shepherd raised this PR`; `requestId`: `<repo>-<PR number>-<short SHA>-<try>`
 
-The reply says `started`, `reused` or `deferred`. Only `started` and `reused` mean
+A repeated `requestId` replays the old answer, so bump `<try>` to retry. The reply's
+`result.status` says `started`, `reused` or `deferred`. Only `started` and `reused` mean
 Lizard has it. Request again the same way after every push that answers a review.
 Don't start a local lizard run on top of it.
 
