@@ -23,21 +23,21 @@ Turbo filters use the `package.json` name: `services/graphql`→`graph-q-l`,
 - Tests: `yarn turbo run test --filter=<package-name> --only`. Never unfiltered
   `yarn test`.
 
-## Post-raise: queue and announce
+## Post-raise: request Lizard and announce
 
-Fire this as soon as the PR URL exists, without asking. After the PR is up, lizard
-arrives from Paul's queue; don't start another lizard run.
+Fire this as soon as the PR URL exists, without asking. Ask Glade's Lizard to review
+it now through the Glade MCP's `operate` tool:
 
-```bash
-curl -sS -X POST "https://paul-macbook-pro.taild42dc0.ts.net/api/queue" \
-  -H "Content-Type: application/json" -d "{\"url\":\"$PR_URL\"}"
-```
+- `action`: `execute`, `command`: `request-review`
+- `options`: `{ "url": "$PR_URL", "expectedHead": "<full head SHA>" }`
+- `reason`: `Shepherd raised this PR`; `requestId`: `<repo>-<PR number>-<short SHA>`
 
-Run it exactly as written, as its own command. The permission allow rule matches this
-prefix, so an extra flag (`-m 20`) or a chained command makes Matt approve it by hand.
+The reply says `started`, `reused` or `deferred`. Only `started` and `reused` mean
+Lizard has it. Request again the same way after every push that answers a review.
+Don't start a local lizard run on top of it.
 
-If it fails (machine asleep, tailnet unreachable), note it in the report and carry on.
-Then announce in Slack per the work rules.
+If the Glade MCP isn't connected, the call errors or the reply is `deferred`: note it
+in the report and carry on. Then announce in Slack per the work rules.
 
 ## CI checks
 
