@@ -83,4 +83,3 @@ Every project gets a `CLAUDE.md` and an `AGENTS.md`; keep both updated. When a r
 - **Opening HTML:** Claude opens it from the shell; Codex uses its browser tools.
 - **HUD:** Claude Code has the `hud` mod (`tinyorbit-ai/skills`, `mods/hud`). It lifts open questions, answers to my questions and every resource into a pane and a band above the prompt. Codex has no mod.
 - **Composition:** Claude's `~/.claude/CLAUDE.md` imports `CLAUDE.shared.md` and `CLAUDE.personal.md`. Codex reads this one file, so both are inlined here.
-- **Glade MCP:** Claude has it connected, so shepherd asks Glade's Lizard for a review after it raises a PR. Codex has no Glade MCP yet, so its shepherd notes the skipped request and carries on.
