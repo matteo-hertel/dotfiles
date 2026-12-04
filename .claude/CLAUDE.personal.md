@@ -12,6 +12,8 @@ All motion design, across every project, belongs to Claude Opus 5.5 (`claude-opu
 
 In Framewright use `bun scripts/motion-design.mjs <folder> --brief <file>` and its `--check` command. Follow the shared motion workflow in `skills/video-craft/references/motion-design.md`.
 
-### Design picks go through Loupe
+### Loupe in Forge
 
-When the `loupe` MCP answers, every design exploration runs in Loupe, forge-design-explore and forge-design-system included: a shotgun round with the `loupe` skill, and I pick in the app's Pick bar. Follow the skill's shotgun reference (its "With forge" steps) instead of the forge skill's HTML board. With no one to answer, check get_pick once and end blocked with your recommendation. The HTML board stays the fallback when Loupe isn't there (Linux workers, no app). Never pick for me.
+Use Loupe for the choice rounds in `forge-design-explore` and `forge-design-system` when its MCP is available. Follow the Loupe skill's "With forge" steps instead of Forge's HTML board. Use the HTML fallback when Loupe is unavailable. For these rounds, I choose in the Pick bar; if a required pick has no answer, report the pending choice.
+
+Outside those Forge steps, use Loupe when I ask for it or when implementing an existing Loupe design. Routine pages, layout changes, styling and missing UI states can be built directly using the project's design guidance. Do not turn a build request into a shotgun or require a design pick. Run an extra choice round only when I explicitly ask for alternatives or a shotgun.
