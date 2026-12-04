@@ -51,6 +51,8 @@ It copies the dotfiles, offers to run `setup.sh`, then unpacks files, Keychain l
 
 The repo mirrors your home directory structure. [GNU Stow](https://www.gnu.org/software/stow/) creates symlinks from `$HOME` pointing into this repo. Edits to dotfiles show up as uncommitted changes in git.
 
+Work-only config lives in `.env/work/` and is labelled at the top of each file. `.env/work/aikido.sh` sets the Aikido Endpoint Protection certs for the Let's Do This laptop. It does nothing on a Mac without Aikido. If Aikido's installer adds its own `aikido-endpoint-*` blocks to `~/.zshrc`, delete them.
+
 ## Maintenance
 
 ### Refresh stow links

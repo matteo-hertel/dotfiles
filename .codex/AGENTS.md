@@ -51,10 +51,10 @@ Finish each worktree task with a cleanup pass. Do not wait for Matt to ask.
 
 - A worktree is finished only after its work is merged or explicitly abandoned. Keep it while a PR, review, QA run, worker lease or follow-up still needs it.
 - Before cleanup, check the owning app or factory, running processes and open files. Protect live ActionWorker, Framewright, Arnold and Desk services, their current worktrees, data, browser profiles and shared dependencies. Never stop a live service to reclaim space.
-- Check tracked changes, untracked files, ignored files and commits that are not safely preserved elsewhere. Save useful deliverables outside the worktree. Preserve unique work and required evidence in a verified archive before removing local copies. Never treat a folder named `tmp` or a clean Git status as proof that everything is disposable.
+- Keep only real work: final deliverables (shipped code, rendered videos, performance data), commits that sit on no branch, and uncommitted source edits for work that is not merged. Everything else is disposable: build output, renders, stems, judge attempts, logs, caches, and copies of anything already in git, the gallery or the ledger. Never archive, bundle or zip a worktree "to be safe".
 - Remove rebuildable dependencies, build output and temporary files belonging only to the finished task. Do not follow symlinks into shared folders or clear global caches used by running jobs.
-- Use the owner to remove managed worktrees: Codex's archive tool for Codex-managed worktrees, and the factory's cleanup workflow for factory-managed worktrees. For ordinary Git worktrees, leave the directory and use `git worktree remove <exact-path>`. Do not force-remove a worktree or delete branches with unpreserved commits.
-- Verify that the worktree is gone and the live services still work. Report space reclaimed, archive locations and anything retained with its reason. If ownership or activity cannot be established, keep that worktree and clean the independently safe items.
+- Use the owner to remove managed worktrees: Codex's archive tool for Codex-managed worktrees, and the factory's cleanup workflow for factory-managed worktrees. For ordinary Git worktrees, use `git worktree remove --force <exact-path>` once the check above passes; its branch stays. Do not delete a branch whose commits exist nowhere else.
+- Verify that the worktree is gone and the live services still work. Report space reclaimed and anything retained with its reason. If ownership or activity cannot be established, keep that worktree and clean the independently safe items.
 
 ### Getting a PR to green
 
@@ -74,6 +74,18 @@ Build features end to end fast. Get to a working state, deploy to the phone, tes
 ### Project agent docs
 
 Every project gets a `CLAUDE.md` and an `AGENTS.md`; keep both updated. When a repo has both, make `CLAUDE.md` a one-line `@AGENTS.md`. Cover architecture, API endpoints, structure, dev and deploy commands, and hard-won gotchas. Keep it under about 200 lines and link longer docs, because it loads on every turn.
+
+### Motion design: Opus only
+
+All motion design, across every project, belongs to Claude Opus 5.5 (`claude-opus-5-5`). This includes storyboards, composition, animation timing, camera moves, transitions, motion code, previews and motion fixes. Use lib-agent-harness to run Claude Code with that exact model. Native Claude Code is an option when the project has no harness integration. Never substitute another model silently. Other models may prepare inputs, implement non-motion work, render and verify. If Opus is unavailable, stop the motion work and report the actual blocker. Wait for the source, render and checks before calling the task done.
+
+In Framewright use `bun scripts/motion-design.mjs <folder> --brief <file>` and its `--check` command. Follow the shared motion workflow in `skills/video-craft/references/motion-design.md`.
+
+### Loupe in Forge
+
+Use Loupe for the choice rounds in `forge-design-explore` and `forge-design-system` when its MCP is available. Follow the Loupe skill's "With forge" steps instead of Forge's HTML board. Use the HTML fallback when Loupe is unavailable. For these rounds, I choose in the Pick bar; if a required pick has no answer, report the pending choice.
+
+Outside those Forge steps, use Loupe when I ask for it or when implementing an existing Loupe design. Routine pages, layout changes, styling and missing UI states can be built directly using the project's design guidance. Do not turn a build request into a shotgun or require a design pick. Run an extra choice round only when I explicitly ask for alternatives or a shotgun.
 
 ## Tool differences
 
