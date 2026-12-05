@@ -56,6 +56,15 @@ Finish each worktree task with a cleanup pass. Do not wait for Matt to ask.
 - Use the owner to remove managed worktrees: Codex's archive tool for Codex-managed worktrees, and the factory's cleanup workflow for factory-managed worktrees. For ordinary Git worktrees, use `git worktree remove --force <exact-path>` once the check above passes; its branch stays. Do not delete a branch whose commits exist nowhere else.
 - Verify that the worktree is gone and the live services still work. Report space reclaimed and anything retained with its reason. If ownership or activity cannot be established, keep that worktree and clean the independently safe items.
 
+### GitHub Actions minutes cost money
+
+My private repos pay for every Actions minute from one monthly allowance. Agent pushes once used all of it in five days.
+
+- **Run checks locally first.** Run the repo's full check before the first push of a PR and before asking for review. Use its pre-push hook if it has one.
+- **Push less.** Commit often, push once when the branch is ready. Every push to an open PR starts a paid run.
+- **Never push just to see if CI passes.** If a check can run locally, run it locally.
+- **Don't widen CI without asking.** No new triggers, bigger matrices or extra PR jobs. CI runs on `pull_request` and pushes to `main`, never on every push.
+
 ### Getting a PR to green
 
 When a PR needs to reach mergeable (CI failing, review comments, a rebase), run the `shepherd` skill rather than improvising the loop.
