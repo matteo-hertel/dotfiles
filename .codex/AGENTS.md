@@ -84,6 +84,11 @@ Build features end to end fast. Get to a working state, deploy to the phone, tes
 
 Every project gets a `CLAUDE.md` and an `AGENTS.md`; keep both updated. When a repo has both, make `CLAUDE.md` a one-line `@AGENTS.md`. Cover architecture, API endpoints, structure, dev and deploy commands, and hard-won gotchas. Keep it under about 200 lines and link longer docs, because it loads on every turn.
 
+### Skills: Synapse first
+
+- **Personal and company skills come from Synapse.** That covers `matt-*`, Wiki, Neon and ViableCloud skills, and the Framewright video skills (`show-*`, `video-*`). Change them in Synapse and publish there. Never edit the installed copy.
+- **Product and open-source skills install the normal way** from their own repo: Arnold, Loupe, Safe Inbox, TinyOrbit, Vercel and similar. So do the shared brands, `neon-brand` and `viablecloud-brand`: keep them out of Synapse.
+
 ### Motion design: Opus only
 
 All motion design, across every project, belongs to Claude Opus 5.5 (`claude-opus-5-5`). This includes storyboards, composition, animation timing, camera moves, transitions, motion code, previews and motion fixes. Use lib-agent-harness to run Claude Code with that exact model. Native Claude Code is an option when the project has no harness integration. Never substitute another model silently. Other models may prepare inputs, implement non-motion work, render and verify. If Opus is unavailable, stop the motion work and report the actual blocker. Wait for the source, render and checks before calling the task done.
@@ -101,6 +106,7 @@ Outside those Forge steps, use Loupe when I ask for it or when implementing an e
 - **Questions:** Claude uses `AskUserQuestion`. Codex uses its structured user-input tool, with a plain-text fallback when the mode doesn't offer it.
 - **Shepherd:** Claude runs `~/.claude/skills/shepherd` and waits with `Monitor`. Codex runs `~/.agents/skills/shepherd` (or `$shepherd`) and polls with `gh`. Neither side starts it automatically.
 - **Receipt:** the Codex `receipt` skill can't pass a Codex session to the printer yet. When the printer CLI or session stats are missing, say what is missing and give the 3 to 5 line receipt text instead. Don't invent stats.
+- **Skill updates:** on the personal Mac, a Claude session-start hook (`~/.claude/hooks/synapse-skills.ts`) checks Synapse once a day and updates the Codex copies too. Codex has no check of its own.
 - **Opening HTML:** Claude opens it from the shell; Codex uses its browser tools.
 - **HUD:** Claude Code has the `hud` mod (`tinyorbit-ai/skills`, `mods/hud`). It lifts open questions, answers to my questions and every resource into a pane and a band above the prompt. Codex has no mod.
 - **Composition:** Claude's `~/.claude/CLAUDE.md` imports `CLAUDE.shared.md` and `CLAUDE.personal.md`. Codex reads this one file, so both are inlined here.
