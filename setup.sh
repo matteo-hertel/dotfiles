@@ -96,7 +96,6 @@ ln -sf "$DOTFILES_DIR/.claude/CLAUDE.shared.md" "$HOME/.claude/CLAUDE.shared.md"
 ln -sf "$DOTFILES_DIR/.claude/CLAUDE.work.md" "$HOME/.claude/CLAUDE.work.md"
 ln -sf "$DOTFILES_DIR/.claude/CLAUDE.personal.md" "$HOME/.claude/CLAUDE.personal.md"
 ln -sf "$DOTFILES_DIR/.claude/statusline-command.sh" "$HOME/.claude/statusline-command.sh"
-[ -e "$DOTFILES_DIR/.claude/skills/becky" ] && link_agent_path "$DOTFILES_DIR/.claude/skills/becky" "$HOME/.claude/skills/becky"
 
 if [ ! -f "$HOME/.claude/CLAUDE.md" ]; then
     echo "Creating default ~/.claude/CLAUDE.md..."
@@ -107,7 +106,6 @@ fi
 echo "Linking Codex config..."
 mkdir -p "$HOME/.codex/skills" "$HOME/.agents/skills"
 link_agent_path "$DOTFILES_DIR/.codex/AGENTS.md" "$HOME/.codex/AGENTS.md"
-[ -e "$DOTFILES_DIR/.codex/skills/becky" ] && link_agent_path "$DOTFILES_DIR/.codex/skills/becky" "$HOME/.agents/skills/becky"
 
 # 5. Build and install colorsync
 echo "Building colorsync..."

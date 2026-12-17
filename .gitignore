@@ -21,5 +21,3 @@ tmp/
 
 # Private: travels in the migrate image, never in this public repo
 migrate/manifest.local.sh
-.claude/skills/becky/
-.codex/skills/becky

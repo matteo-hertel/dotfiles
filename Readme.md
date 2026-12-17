@@ -84,11 +84,9 @@ Claude and Codex config are linked separately by `setup.sh` because `.claude/` a
 
 Claude guidance lives in `.claude/`. Codex guidance lives in `.codex/AGENTS.md` (work rules in `.codex/AGENTS.work.md`, opt-in per machine like `CLAUDE.work.md`), with a repo-root `AGENTS.md` entrypoint for agents working inside this repo. Keep both sets of guidance in sync when updating working preferences or skills.
 
-Matt's own skills live in Synapse (`~/Synapse/Main/Skills/`). Install one with
-`synapse skill install <name> --scope user --target codex`, which puts it in
-`~/.agents/skills/`, then link it for Claude:
-`ln -s ../../.agents/skills/<name> ~/.claude/skills/<name>`. One copy serves both.
-Only `becky` is still authored here, until Synapse can publish Let's Do This skills.
+Matt's own skills, Let's Do This ones included, live in Synapse (`~/Synapse/Main/Skills/`).
+Install one with `synapse skill install <name> --scope user --target both`. It puts one copy
+in `~/.agents/skills/` and links it from `~/.claude/skills/`, so one copy serves both.
 
 ### Rebuild local binaries
 
