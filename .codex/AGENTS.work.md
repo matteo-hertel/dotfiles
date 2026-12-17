@@ -129,6 +129,18 @@ agent-slack workflow run Ft0C7HKWU95F \
   <https://slack.com/shortcuts/Ft0C7HKWU95F/8f573180b1be6e128fc1bdcbcd41ca82>
 - Include both the PR URL and the Slack permalink in your reply.
 
+## Split What Can't Ship Together
+
+Before raising a PR, check what deploys separately. If one part only works once
+another part is live, split it into a stack: the part that must deploy first is the
+parent PR, and the part that needs it is the child (`gh pr create --base <parent-branch>`).
+Never put both in one PR.
+
+The usual case: web asks for a new GraphQL field in the same PR that adds it. Preview
+E2E runs the PR's web against the deployed staging gateway, which doesn't have the
+field yet, so the page errors and the check stays red until the schema ships. The same
+goes for a new proto field and its callers, or a new column and the code that reads it.
+
 ## Raising a PR Is The Start Of The Job
 
 Never raise a PR and hand it back. Raising it starts a loop you own until it is

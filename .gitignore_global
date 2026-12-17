@@ -6,3 +6,4 @@ superpowers/
 .codesight/
 
 **/.claude/settings.local.json
+.metadata_never_index
