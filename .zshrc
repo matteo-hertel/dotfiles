@@ -162,5 +162,3 @@ export PATH="$HOME/.grok/bin:$PATH"
 fpath=(~/.grok/completions/zsh $fpath)
 autoload -Uz compinit && compinit -C
 # <<< grok installer <<<
-# Work machine only: Aikido certs. Does nothing where Aikido is not installed.
-source ~/.env/work/aikido.sh
