@@ -64,7 +64,6 @@ npm install -g @openai/codex @google/gemini-cli
 command -v claude &>/dev/null || curl -fsSL https://claude.ai/install.sh | bash
 command -v bun &>/dev/null || curl -fsSL https://bun.sh/install | bash
 
-go install github.com/kevindutra/crit/cmd/crit@v0.2.1
 go install github.com/matteo-hertel/tmux-super-powers/cmd/tsp@latest
 
 # 2. Stow dotfiles
