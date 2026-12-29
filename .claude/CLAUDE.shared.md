@@ -61,6 +61,10 @@ My private repos pay for every Actions minute from one monthly allowance. Agent 
 - **Never push just to see if CI passes.** If a check can run locally, run it locally.
 - **Don't widen CI without asking.** No new triggers, bigger matrices or extra PR jobs. CI runs on `pull_request` and pushes to `main`, never on every push.
 
+### Claude Code crew
+
+Use one `hud@tinyorbit` mod from the `tinyorbit-ai/skills` marketplace (`mods/hud`). Open it with `/hud`. It includes the pixel crew, Lizard reviewers, approvals, questions, agent controls, answers, resources, jobs and next steps. ATC is retired. Preserve the reader, model, band, motion and auto-open settings on upgrades. Build the animation assets with `node mods/prepare-hud.mjs` in the skills checkout. Keep private artwork out of Git.
+
 ### Getting a PR to green
 
 When a PR needs to reach mergeable (CI failing, review comments, a rebase), run the `shepherd` skill rather than improvising the loop.

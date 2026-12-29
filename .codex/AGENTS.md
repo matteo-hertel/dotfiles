@@ -65,6 +65,10 @@ My private repos pay for every Actions minute from one monthly allowance. Agent 
 - **Never push just to see if CI passes.** If a check can run locally, run it locally.
 - **Don't widen CI without asking.** No new triggers, bigger matrices or extra PR jobs. CI runs on `pull_request` and pushes to `main`, never on every push.
 
+### Claude Code crew
+
+Use one `hud@tinyorbit` mod from the `tinyorbit-ai/skills` marketplace (`mods/hud`). Open it with `/hud`. It includes the pixel crew, Lizard reviewers, approvals, questions, agent controls, answers, resources, jobs and next steps. ATC is retired. Preserve the reader, model, band, motion and auto-open settings on upgrades. Build the animation assets with `node mods/prepare-hud.mjs` in the skills checkout. Keep private artwork out of Git.
+
 ### Getting a PR to green
 
 When a PR needs to reach mergeable (CI failing, review comments, a rebase), run the `shepherd` skill rather than improvising the loop.
@@ -102,5 +106,5 @@ Outside those Forge steps, use Loupe when I ask for it or when implementing an e
 - **Receipt:** the Codex `receipt` skill can't pass a Codex session to the printer yet. When the printer CLI or session stats are missing, say what is missing and give the 3 to 5 line receipt text instead. Don't invent stats.
 - **Skill updates:** on the personal Mac, a Claude session-start hook (`~/.claude/hooks/synapse-skills.ts`) checks Synapse once a day and updates the Codex copies too. Codex has no check of its own.
 - **Opening HTML:** Claude opens it from the shell; Codex uses its browser tools.
-- **HUD:** Claude Code has the `hud` mod (`tinyorbit-ai/skills`, `mods/hud`). It lifts open questions, answers to my questions and every resource into a pane and a band above the prompt. Codex has no mod.
+- **Crew:** The `/hud` pane runs in Claude Code. Codex has no equivalent mod.
 - **Composition:** Claude's `~/.claude/CLAUDE.md` imports `CLAUDE.shared.md` and `CLAUDE.personal.md`. Codex reads this one file, so both are inlined here.
